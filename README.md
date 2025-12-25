@@ -115,49 +115,55 @@ Swagger: http://localhost:3000/docs
 ```bash
 project/
 │
-├── server.js
-├── swagger.js
-├── swagger.yaml
+├── server.js                  # основной сервер (Express + JWT + Passport)
+├── swagger.js                 # инициализация Swagger UI
+├── swagger.yaml               # OpenAPI 3.0 описание API
 ├── package.json
+├── .env                       # переменные окружения (не коммитится)
 │
-├── controllers/
+├── config/
+│   └── passport.js            # конфигурация Passport (Local Strategy)
+│
+├── controllers/               # бизнес-логика
 │   ├── userController.js
 │   └── articleController.js
 │
-├── middlewares/
-│   ├── logger.js
-│   ├── validateUser.js
-│   ├── jwtAuth.js
-│   ├── articleAccess.js
-│   └── errorHandler.js
+├── middlewares/               # middleware
+│   ├── logger.js              # логирование запросов
+│   ├── validateUser.js        # Joi-валидация пользователя
+│   ├── jwtAuth.js             # JWT middleware (cookie-based)
+│   ├── articleAccess.js       # проверка роли admin
+│   ├── ensureAuth.js          # Passport middleware (session check)
+│   └── errorHandler.js        # глобальный обработчик ошибок
 │
-├── models/
+├── models/                    # in-memory модели (имитация БД)
 │   ├── User.js
 │   └── Article.js
 │
-├── routes/
-│   ├── indexRoutes.js
-│   ├── userRoutes.js
-│   ├── articleRoutes.js
-│   ├── themeRoutes.js
-│   ├── authRoutes.js
-│   └── profileRoutes.js
+├── routes/                    # API и auth маршруты
+│   ├── indexRoutes.js         # /
+│   ├── userRoutes.js          # /api/users (JWT)
+│   ├── articleRoutes.js       # /api/articles (JWT + role)
+│   ├── themeRoutes.js         # /theme/:theme
+│   ├── authRoutes.js          # /api/auth (JWT login/register/logout)
+│   ├── profileRoutes.js       # /api/profile (JWT protected)
+│   ├── passportAuthRoutes.js  # /auth (Passport session auth)
+│   └── protectedRoutes.js     # /protected (Passport protected)
 │
-├── viewsRoutes/
-│   ├── userPages.js
-│   └── articlePages.js
+├── viewsRoutes/               # HTML-страницы (server-side rendering)
+│   ├── userPages.js           # PUG pages
+│   └── articlePages.js        # EJS pages
 │
-├── views/
+├── views/                     # шаблоны
 │   ├── index.pug
 │   ├── users.pug
 │   ├── user.pug
 │   ├── articles.ejs
 │   └── article.ejs
 │
-└── public/
+└── public/                    # статические ресурсы
     ├── styles.css
     └── favicon.ico
-
 ```
 
 ## 🔐 Авторизация и доступ к API
